@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OPT – Жыйынтык</title>
+</head>
+<body>
+
+<h2>Жыйынтык</h2>
+
+{% if student %}
+    <p><b>Аты-жөнү:</b> {{ student.last_name }} {{ student.first_name }}</p>
+    <p><b>Мектеп:</b> {{ student.school }}</p>
+    <p><b>Класс:</b> {{ student.grade }}</p>
+    <p><b>Балл:</b> {{ student.score }}</p>
+{% else %}
+    <p>Маалымат табылган жок</p>
+{% endif %}
+
+</body>
+</html>

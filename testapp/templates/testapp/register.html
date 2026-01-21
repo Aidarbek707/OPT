@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <title>OPT – Окуучу анкета</title>
+    <style>
+        body {
+            background: #eef2f7;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>OPT ТЕСТ АНКЕТАСЫ</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input name="oblast" placeholder="Область">
+        <input name="rayon" placeholder="Район">
+        <input type="text" name="aýyl" placeholder="Айылы" required>
+        <input type="text" name="last_name" placeholder="Фамилия" required>
+        <input type="text" name="middle_name" placeholder="Атасынын аты" required>
+        <input type="text" name="first_name" placeholder="Аты" required>
+        <input type="number" name="birth_year" placeholder="Туулган жылы (мис: 2008)" required>
+        <input type="text" name="school" placeholder="Окуган мектеби" required>
+        <input type="text" name="grade" placeholder="Классы (мис: 9-А)" required>
+        <input type="text" name="phone" placeholder="Телефон номери" required>
+
+        <hr>
+
+        <input type="text" name="username" placeholder="Логин" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+
+        <button type="submit">Улантуу</button>
+    </form>
+</div>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+
+</body>
+</html>
